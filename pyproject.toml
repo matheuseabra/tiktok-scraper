@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tiktok-scraper"
+version = "0.1.0"
+description = "Agentic TikTok scraper with anti-ban protection"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.27.0",
+    "yt-dlp>=2024.8.6",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0.0",
+    "aiofiles>=23.2.1",
+    "tenacity>=8.2.0",
+    "loguru>=0.7.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.0.0",
+]
+
+[project.scripts]
+tiktok-scrape = "src.cli:main"

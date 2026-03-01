@@ -1,0 +1,81 @@
+# TikTok Scraper Configuration
+
+# ===========================================
+# SCRAPING SETTINGS
+# ===========================================
+
+# Extraction method: "yt-dlp" (recommended) or "http"
+extraction_method: "yt-dlp"
+
+# Minimum delay between requests (seconds)
+min_delay: 60
+max_delay: 120
+
+# Maximum requests per hour per account
+max_requests_per_hour: 50
+
+# Enable proxy rotation
+use_proxies: false
+
+# Proxy pool (one per line) - leave empty to disable
+proxies: []
+# - http://user:pass@proxy1.com:8080
+# - http://proxy2.com:8080
+
+# ===========================================
+# ACCOUNT PROTECTION
+# ===========================================
+
+# Use sacrificial accounts (not your main)
+use_sacrificial_account: false
+
+# Account email (if using authenticated requests)
+account_email: ""
+account_password: ""
+
+# TikTok Marketing API (optional - safer but requires approval)
+use_marketing_api: false
+marketing_api_token: ""
+
+# ===========================================
+# USER AGENT ROTATION
+# ===========================================
+
+# Rotate user agents to mimic different browsers
+rotate_user_agent: true
+
+# List of user agents to rotate
+user_agents:
+  - "Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
+  - "Mozilla/5.0 (iPhone; CPU iPhone OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Mobile/15E148 Safari/604.1"
+  - "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
+  - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+
+# ===========================================
+# BACKOFF SETTINGS
+# ===========================================
+
+# Exponential backoff on errors
+initial_backoff: 30
+max_backoff: 300
+backoff_multiplier: 2
+
+# Max retries before giving up
+max_retries: 3
+
+# ===========================================
+# OUTPUT
+# ===========================================
+
+# Output format: "json" or "csv"
+output_format: "json"
+
+# Output directory
+output_dir: "./output"
+
+# ===========================================
+# LOGGING
+# ===========================================
+
+log_level: "INFO"
+log_file: "./scraper.log"
